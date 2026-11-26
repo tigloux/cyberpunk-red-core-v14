@@ -1,0 +1,103 @@
+<div class="active-effects-sheet">
+  <!-- Effect Header -->
+  <header class="sheet-header">
+    <img class="effect-icon" src="{{effect.img}}" data-edit="img"/>
+    <h1 class="effect-title">{{effect.name}}</h1>
+  </header>
+  <!-- Effect Configuration Tabs -->
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-action="tab" data-group="primary" data-tab="details"><i class="fas fa-book"></i> {{localize "EFFECT.TABS.details"}}</a>
+    <a class="item" data-action="tab" data-group="primary" data-tab="effects"><i class="fas fa-gears"></i> {{localize "CPR.characterSheet.rightPane.effects.title"}}</a>
+  </nav>
+  <!-- Details Tab -->
+  <section class="tab" data-group="primary" data-tab="details">
+    <div class="form-group">
+      <label>{{ localize "CPR.global.generic.name" }}</label>
+      <div class="form-fields">
+        <input type="text" name="name" value="{{effect.name}}"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{ localize "Image" }}</label>
+      <div class="form-fields">
+        <file-picker type="image" name="img" value="{{effect.img}}"></file-picker>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{ localize "EFFECT.FIELDS.tint.label" }}</label>
+      <div class="form-fields">
+        <color-picker name="tint" value="{{effect.tint}}"></color-picker>
+      </div>
+    </div>
+  </section>
+  <!-- Effects Tab -->
+  <section class="tab" data-group="primary" data-tab="effects">
+    <ol class="changes-list">
+      <header class="change-header flexrow">
+        <div class="change-key">{{ localize "CPR.itemSheet.itemUpgrade.dataPoint" }}</div>
+        <div class="change-value">{{ localize "CPR.global.generic.value" }}</div>
+        <div class="change-mode">{{ localize "CPR.itemSheet.itemUpgrade.modifierType" }}</div>
+        <div class="situational">
+          {{ localize "CPR.effectSheet.header.situational" }}
+        </div>
+        <div class="on-by-default">
+          {{ localize "CPR.effectSheet.header.onByDefault" }}
+        </div>
+        <div class="change-actions">
+          {{ localize "CPR.effectSheet.actions" }}
+        </div>
+      </header>
+      {{#each modList as |change i| }}
+        <li class="flexrow">
+          <div class="change-key" data-index="{{i}}">
+            <span class="form-fields effect-key-category" data-index="{{i}}">
+              <select class="key-cat" name="flags.cyberpunk-red-core.changes.cats.{{i}}">
+                {{selectOptions (cprFindConfigObj "activeEffectCategories") selected=change.category localize=true}}
+              </select>
+            </span>
+            {{change.keyInput}}
+          </div>
+          <div class="change-value force-submit">
+            <input type="text" name="system.changes.{{i}}.value" value="{{change.value}}"/>
+          </div>
+          <div class="change-mode force-submit">
+            {{#if (cprCompare change.category "===" "stat") }}
+              <select name="system.changes.{{i}}.type">
+                {{selectOptions (cprFindConfigObj "effectModifierModes") selected=change.changeMode localize=true}}
+              </select>
+            {{else}}
+              <input type="hidden" name="system.changes.{{i}}.type" value="add"/>
+              <span>
+                {{localize "CPR.effectSheet.modifiers.addSubtract"}}
+                <i class="fas fa-circle-question" data-tooltip="{{localize "CPR.effectSheet.info.deleteAndModesComing"}}"></i>
+              </span>
+            {{/if}}
+          </div>
+          <div class="situational">
+            <input name="isSituational" class="toggle-situational" type="checkbox" data-index="{{i}}" {{checked change.isSituational}} {{disabled (cprCompare change.category "===" "stat")}}/>
+          </div>
+          <div class="on-by-default">
+            <input {{#unless change.isSituational}}disabled{{/unless}} name="onByDefault" class="toggle-on-by-default" type="checkbox" data-index="{{i}}" {{checked change.onByDefault}} {{disabled (cprCompare change.category "===" "stat")}}/>
+          </div>
+          <div class="change-actions">
+            <a class="effect-change-control" data-action="delete" data-index="{{i}}"><i class="fas fa-trash-can"></i></a>
+          </div>
+        </li>
+      {{/each}}
+    </ol>
+    <br/>
+    <div class="item-controls effect-controls">
+      <a class="effect-change-control"
+         data-action="add"
+         data-tooltip="{{localize "CPR.effectSheet.createModDesc"}}">
+        <i class="far fa-square-plus"></i> {{localize "CPR.effectSheet.createMod"}}
+      </a>
+    </div>
+    <br/>
+  </section>
+  <footer class="sheet-footer">
+    <button type="submit">
+      <i class="fas fa-floppy-disk"></i> {{localize "CPR.dialog.common.confirm"}}
+    </button>
+  </footer>
+</div>
