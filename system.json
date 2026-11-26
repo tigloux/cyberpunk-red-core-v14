@@ -732,7 +732,7 @@
   "secondaryTokenAttribute": null,
   "background": "systems/cyberpunk-red-core/images/Foundry-Background.webp",
   "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
-  "manifest": "",
-  "download": "",
+  "manifest": "https://github.com/tigloux/cyberpunk-red-core-v14/releases/latest/download/system.json",
+  "download": "https://github.com/tigloux/cyberpunk-red-core-v14/releases/latest/download/cyberpunk-red-core.zip",
   "license": "GPL v3"
 }
