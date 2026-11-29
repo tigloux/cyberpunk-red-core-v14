@@ -9,7 +9,8 @@ const SyncTrackedArmor = () => {
    * @param {CPRCharacterActor} doc - The Actor document being updated
    * @param {object} updatedData - The changed data object provided to the update request
    */
-  Hooks.on("preUpdateActor", async (doc, updatedData) => {
+  Hooks.on("preUpdateActor", async (doc, updatedData, options) => {
+    if (options?.cprAblationUpdate) return;
     if (updatedData.system?.externalData) {
       Object.keys(updatedData.system.externalData).forEach((itemType) => {
         if (!updatedData.system.externalData[itemType].id) {

@@ -106,6 +106,7 @@
   "CPR.characterSheet.leftPane.improvementPoints": "Pts d'Amélioration",
   "CPR.characterSheet.leftPane.improvementPointsShort": "P.A.",
   "CPR.characterSheet.leftPane.woundState": "Blessures",
+  "CPR.characterSheet.leftPane.health": "Santé",
   "CPR.characterSheet.rightPane.container.availableSlots": "Emplacements disponibles",
   "CPR.characterSheet.rightPane.cyber.installedIn": "Installé",
   "CPR.characterSheet.rightPane.cyber.title": "Cybermatériel",

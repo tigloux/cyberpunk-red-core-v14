@@ -1155,18 +1155,20 @@ export default class CPRActor extends foundry.documents.Actor {
     switch (location) {
       case "head": {
         for (const a of armorList) {
-          const cprArmorData = a.system;
+          const currentAblation = Number(a.system.headLocation.ablation) || 0;
           const armorSp = await CPRActorUtils.calculateArmorSP(a, "head");
-          cprArmorData.headLocation.ablation =
+          const newAblation =
             ablation < 0
-              ? Math.max(cprArmorData.headLocation.ablation + ablation, 0)
-              : Math.min(
-                  cprArmorData.headLocation.ablation + ablation,
-                  armorSp
-                );
-          updateList.push({ _id: a.id, system: cprArmorData });
+              ? Math.max(currentAblation + ablation, 0)
+              : Math.min(currentAblation + ablation, armorSp);
+          updateList.push({
+            _id: a.id,
+            "system.headLocation.ablation": newAblation,
+          });
         }
-        await this.updateEmbeddedDocuments("Item", updateList);
+        if (updateList.length > 0) {
+          await this.updateEmbeddedDocuments("Item", updateList);
+        }
         currentArmorValue =
           ablation < 0
             ? Math.min(
@@ -1177,25 +1179,28 @@ export default class CPRActor extends foundry.documents.Actor {
                 this.system.externalData.currentArmorHead.value - ablation,
                 0
               );
-        await this.update({
-          "system.externalData.currentArmorHead.value": currentArmorValue,
-        });
+        await this.update(
+          { "system.externalData.currentArmorHead.value": currentArmorValue },
+          { cprAblationUpdate: true }
+        );
         break;
       }
       case "body": {
         for (const a of armorList) {
-          const cprArmorData = a.system;
+          const currentAblation = Number(a.system.bodyLocation.ablation) || 0;
           const armorSp = await CPRActorUtils.calculateArmorSP(a, "body");
-          cprArmorData.bodyLocation.ablation =
+          const newAblation =
             ablation < 0
-              ? Math.max(cprArmorData.bodyLocation.ablation + ablation, 0)
-              : Math.min(
-                  cprArmorData.bodyLocation.ablation + ablation,
-                  armorSp
-                );
-          updateList.push({ _id: a.id, system: cprArmorData });
+              ? Math.max(currentAblation + ablation, 0)
+              : Math.min(currentAblation + ablation, armorSp);
+          updateList.push({
+            _id: a.id,
+            "system.bodyLocation.ablation": newAblation,
+          });
         }
-        await this.updateEmbeddedDocuments("Item", updateList);
+        if (updateList.length > 0) {
+          await this.updateEmbeddedDocuments("Item", updateList);
+        }
         currentArmorValue =
           ablation < 0
             ? Math.min(
@@ -1206,30 +1211,28 @@ export default class CPRActor extends foundry.documents.Actor {
                 this.system.externalData.currentArmorBody.value - ablation,
                 0
               );
-        await this.update({
-          "system.externalData.currentArmorBody.value": currentArmorValue,
-        });
+        await this.update(
+          { "system.externalData.currentArmorBody.value": currentArmorValue },
+          { cprAblationUpdate: true }
+        );
         break;
       }
       case "shield": {
-        armorList.forEach((a) => {
-          const cprArmorData = a.system;
-          cprArmorData.shieldHitPoints.value = Number(
-            cprArmorData.shieldHitPoints.value
-          );
-          cprArmorData.shieldHitPoints.max = Number(
-            cprArmorData.shieldHitPoints.max
-          );
-          cprArmorData.shieldHitPoints.value =
+        for (const a of armorList) {
+          const currentVal = Number(a.system.shieldHitPoints.value) || 0;
+          const maxVal = Number(a.system.shieldHitPoints.max) || 0;
+          const newVal =
             ablation < 0
-              ? Math.min(
-                  a.system.shieldHitPoints.value - ablation,
-                  a.system.shieldHitPoints.max
-                )
-              : Math.max(a.system.shieldHitPoints.value - ablation, 0);
-          updateList.push({ _id: a.id, system: cprArmorData });
-        });
-        await this.updateEmbeddedDocuments("Item", updateList);
+              ? Math.min(currentVal - ablation, maxVal)
+              : Math.max(currentVal - ablation, 0);
+          updateList.push({
+            _id: a.id,
+            "system.shieldHitPoints.value": newVal,
+          });
+        }
+        if (updateList.length > 0) {
+          await this.updateEmbeddedDocuments("Item", updateList);
+        }
         currentArmorValue =
           ablation < 0
             ? Math.min(
@@ -1240,9 +1243,10 @@ export default class CPRActor extends foundry.documents.Actor {
                 this.system.externalData.currentArmorShield.value - ablation,
                 0
               );
-        await this.update({
-          "system.externalData.currentArmorShield.value": currentArmorValue,
-        });
+        await this.update(
+          { "system.externalData.currentArmorShield.value": currentArmorValue },
+          { cprAblationUpdate: true }
+        );
         break;
       }
       default:

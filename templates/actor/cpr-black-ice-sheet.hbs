@@ -101,12 +101,12 @@
     </div>
   </div>
   <div class="blackice-notes">
-    {{editor enrichedHTML.notes
-        target="system.notes"
-        button=true
-        owner=owner
-        editable=editable
-        engine="prosemirror"
-    }}
+    <prose-mirror name="system.notes"
+              value="{{system.notes}}"
+              document-uuid="{{actor.uuid}}"
+              toggled="true"
+              {{#unless editable}}disabled{{/unless}}>
+  {{{enrichedHTML.notes}}}
+</prose-mirror>
   </div>
 </div>

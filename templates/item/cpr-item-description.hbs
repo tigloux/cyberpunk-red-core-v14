@@ -8,12 +8,12 @@
     {{/each}}
   </div>
   <div class="item-description-section">
-    {{editor enrichedHTMLDescription
-             target="system.description.value"
-             button=true
-             owner=owner
-             editable=editable
-             engine="prosemirror"
-    }}
+    <prose-mirror name="system.description.value"
+              value="{{system.description.value}}"
+              document-uuid="{{item.uuid}}"
+              toggled="true"
+              {{#unless editable}}disabled{{/unless}}>
+  {{{enrichedHTMLDescription}}}
+</prose-mirror>
   </div>
 </div>

@@ -52,7 +52,7 @@ export default class CPRBlackIceActor extends foundry.documents.Actor {
       }
     }
 
-    if (cprRoll.rollCardExtraArgs.length === 0) {
+    if (Object.keys(cprRoll.rollCardExtraArgs).length === 0) {
       cprRoll.rollCardExtraArgs.program = {
         system: {
           blackIceType: this.system.class,

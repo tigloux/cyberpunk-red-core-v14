@@ -17,7 +17,7 @@ export default class CPRBlackIceActorSheet extends HandlebarsApplicationMixin(
   static DEFAULT_OPTIONS = {
     classes: ["cpr", "sheet", "actor", "black-ice"],
     position: {
-      width: 575,
+      width: 620,
       height: "auto",
     },
     window: {

@@ -75,6 +75,22 @@ export default class CPRMookActorSheet extends CPRActorSheet {
     context.system = cprActorData;
     return context;
   }
+  
+  /**
+   * Équipe automatiquement les armes/armures et installe le cybermatériel
+   * lorsqu'un objet est glissé-déposé sur une fiche de PNJ (Sbire).
+   * @override
+   */
+  async _onDropItem(event, item) {
+    const isSameActor = this.actor.uuid === item.parent?.uuid;
+    const created = await super._onDropItem(event, item);
+
+    if (created && !isSameActor) {
+      await this.actor.handleMookDraggedItem(created);
+    }
+
+    return created;
+  }
 
   /**
    * Attach native DOM listeners for the Mook sheet.

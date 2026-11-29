@@ -92,13 +92,13 @@
         <span>{{localize "CPR.global.generic.notes"}}</span>
       </div>
       <div class="mook-notes-content">
-        {{editor enrichedHTML.systemInformationNotes
-            target="system.information.notes"
-            button=true
-            owner=owner
-            editable=editable
-            engine="prosemirror"
-        }}
+        <prose-mirror name="system.information.notes"
+              value="{{system.information.notes}}"
+              document-uuid="{{actor.uuid}}"
+              toggled="true"
+              {{#unless editable}}disabled{{/unless}}>
+  {{{enrichedHTML.systemInformationNotes}}}
+</prose-mirror>
       </div>
     </div>
   </div>

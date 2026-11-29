@@ -382,6 +382,13 @@
   background-color: var(--cpr-background-pill);
   color: var(--cpr-text-pill);
 }
+
+.cpr .number .skill-input {
+  width: 100%;
+  text-align: center;
+  background-color: var(--cpr-background-box);
+}
+
 .cyberware-tab {
   display: grid;
   grid-template-columns: auto;
@@ -655,7 +662,7 @@
 }
 .armor-grid {
   display: grid;
-  grid-template-columns: 3.5rem 1fr auto 1.9rem 2.2rem;
+  grid-template-columns: 3.5rem 1fr auto 1.9rem 2.5rem;
   grid-template-rows: 1.1rem 1.1rem 1.1rem;
   grid-auto-columns: 1fr;
   grid-auto-rows: 1fr;
@@ -5013,4 +5020,313 @@ section {
 
 .cpr.sheet.active-effect .sheet-footer {
   margin-top: 0.5rem;
+}
+
+/* Fond transparent pour les inputs des compétences */
+.skills-tab .skill-level input,
+.skills-tab input.skill-input,
+.cpr .number .skill-input {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Verrouiller la hauteur des 10 cases de caractéristiques dans la bordure rouge */
+.actor-sheet .left-pane .actor-stats {
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.actor-sheet .left-pane .actor-stats > * {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.actor-sheet .left-pane .actor-stats .block-label {
+  line-height: 1.1;
+  padding-top: 0.125rem;
+  font-size: var(--cpr-font-small);
+}
+
+.actor-sheet .left-pane .actor-stats .block-data,
+.actor-sheet .left-pane .actor-stats .actor-stats-of {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+}
+
+.actor-sheet .left-pane .actor-stats input[type="number"] {
+  height: 1.2rem;
+  line-height: 1.2rem;
+  padding: 0;
+  text-align: center;
+}
+
+/* Onglet Équipement : correction du débordement Grid + largeurs 15% / 10% / reste / Actions */
+.gear-tab {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.gear-tab .gear-tab-data,
+.gear-tab .items-list,
+.gear-tab .collapsible {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Permet à .sub-list de passer sous la ligne principale sans casser les colonnes */
+.gear-tab .items-header,
+.gear-tab .item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* 1. Nom : 15% */
+.gear-tab .item-name.gear-name,
+.gear-tab .gear-name {
+  flex: 0 0 30%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2. Quantité / Munition / Stats : 10% */
+.gear-tab .gear-amount {
+  flex: 0 0 10% !important;
+  max-width: 10%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 3. Données : prend tout l'espace restant */
+.gear-tab .gear-data {
+  flex: 1 1 0% !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 0.25rem;
+}
+
+/* 4. Actions : collée à droite et toujours visible */
+.gear-tab .gear-actions {
+  flex: 0 0 auto !important;
+  min-width: 7.2rem;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 0.438rem !important;
+}
+
+/* Sous-liste dépliable (munitions / améliorations) sous le nom */
+.gear-tab .item > .sub-list,
+.gear-tab .sub-list {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+}
+
+/* Éditeur ProseMirror natif V14 dans les fiches d'objets */
+.item-description-section prose-mirror {
+  width: 100%;
+  min-height: 12rem;
+}
+
+.item-description-section prose-mirror .editor-content {
+  min-height: 10rem;
+  color: var(--cpr-text-normal);
+}
+
+/* Éditeur ProseMirror natif V14 dans la fiche de Sbire (PNJ) */
+.mook-sheet .mook-notes .mook-notes-content prose-mirror {
+  width: 100%;
+  min-height: 8rem;
+}
+
+.mook-sheet .mook-notes .mook-notes-content prose-mirror .editor-content {
+  min-height: 6rem;
+  color: var(--cpr-text-normal);
+}
+
+/* Éditeur ProseMirror natif V14 dans la fiche de Démon */
+.demon-sheet .demon-notes prose-mirror {
+  width: 100%;
+  min-height: 6rem;
+}
+
+.demon-sheet .demon-notes prose-mirror .editor-content {
+  min-height: 4rem;
+  color: var(--cpr-text-normal);
+}
+
+/* Éditeur ProseMirror natif V14 dans la fiche de GLACE Noir */
+.blackice-sheet .blackice-notes prose-mirror {
+  width: 100%;
+  min-height: 6rem;
+}
+
+.blackice-sheet .blackice-notes prose-mirror .editor-content {
+  min-height: 4rem;
+  color: var(--cpr-text-normal);
+}
+
+/* =========================================================
+ * Fiche de Sbire (PNJ) — Rendu fidèle Cyberpunk RED (V14)
+ * ========================================================= */
+
+.cpr.sheet.actor.mook.application {
+  min-height: 550px !important;
+  max-height: 85vh !important;
+}
+
+/* Liseré blanc extérieur + scroll vertical propre */
+.cpr.sheet.actor.mook.application .window-content {
+  display: block !important;
+  padding: 0.375rem !important;
+  background-color: var(--cpr-background-window) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Conteneur principal rouge */
+.cpr.sheet.actor.mook .mook-sheet {
+  height: max-content !important;
+  min-height: 100% !important;
+  background-color: var(--cpr-background-border);
+  padding: 0.375rem 0.5rem 0.5rem 0.25rem;
+  gap: 0.375rem;
+  box-sizing: border-box;
+}
+
+/* Colonne nom vertical à gauche */
+.cpr.sheet.actor.mook .mook-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cpr-text-mook-header);
+}
+
+.cpr.sheet.actor.mook .mook-name a {
+  color: var(--cpr-text-mook-header) !important;
+}
+
+/* Colonne droite : espacement régulier entre toutes les sections */
+.cpr.sheet.actor.mook .mook-details {
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+/* Forcer les titres et icônes sur fond rouge en blanc */
+.cpr.sheet.actor.mook .mook-stats a,
+.cpr.sheet.actor.mook .mook-derived-stats a,
+.cpr.sheet.actor.mook .mook-weapon-header a,
+.cpr.sheet.actor.mook .mook-armor-header a,
+.cpr.sheet.actor.mook .mook-skills-header a,
+.cpr.sheet.actor.mook .mook-special-header a,
+.cpr.sheet.actor.mook .mook-crit-header a,
+.cpr.sheet.actor.mook .mook-notes-header a,
+.cpr.sheet.actor.mook .mook-skills-header i,
+.cpr.sheet.actor.mook .mook-crit-header i {
+  color: var(--cpr-text-mook-header) !important;
+}
+
+/* Zone Portrait + Caractéristiques */
+.cpr.sheet.actor.mook .mook-img-and-stats {
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.cpr.sheet.actor.mook .mook-image {
+  padding: 0;
+  height: auto;
+}
+
+/* Cases blanches des 10 caractéristiques */
+.cpr.sheet.actor.mook .mook-stats {
+  gap: 0.25rem 0.313rem;
+  margin-bottom: 0.35rem;
+}
+
+.cpr.sheet.actor.mook .mook-stats input {
+  height: 1.625rem !important;
+  line-height: 1.625rem;
+  text-align: center;
+  background-color: var(--cpr-background-box) !important;
+  color: var(--cpr-text-mook-normal) !important;
+  padding: 0 0.25rem;
+}
+
+/* Ligne PV / État de blessure / Sauv. mort */
+.cpr.sheet.actor.mook .mook-derived-stats {
+  align-items: end;
+}
+
+.cpr.sheet.actor.mook .mook-derived-stats input {
+  height: 1.625rem !important;
+  line-height: 1.625rem;
+  background-color: var(--cpr-background-box) !important;
+  color: var(--cpr-text-mook-normal) !important;
+  padding: 0 0.25rem;
+}
+
+.cpr.sheet.actor.mook .mook-derived-stats .mook-deathsave-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.cpr.sheet.actor.mook .mook-derived-stats .mook-deathsave-value a {
+  color: var(--cpr-text-mook-normal) !important;
+}
+
+/* Boîtes blanches de contenu (Armes, Armure, Compétences, Équipement, Blessures, Notes) */
+.cpr.sheet.actor.mook .weapon-content,
+.cpr.sheet.actor.mook .armor-content,
+.cpr.sheet.actor.mook .mook-skills-content,
+.cpr.sheet.actor.mook .mook-special-content,
+.cpr.sheet.actor.mook .mook-crit-content {
+  background-color: var(--cpr-background-box);
+  color: var(--cpr-text-mook-normal);
+  min-height: 1.4rem;
+  padding: 0.125rem 0.25rem;
+}
+
+/* Zone Notes avec ProseMirror V14 */
+.cpr.sheet.actor.mook .mook-notes-content {
+  background-color: var(--cpr-background-box);
+  min-height: 6rem;
+  padding: 0.25rem;
+}
+
+.cpr.sheet.actor.mook .mook-notes-content prose-mirror {
+  width: 100%;
+  min-height: 5.5rem;
+}
+
+.cpr.sheet.actor.mook .mook-notes-content prose-mirror .editor-content {
+  min-height: 5rem;
+  color: var(--cpr-text-mook-normal);
 }
