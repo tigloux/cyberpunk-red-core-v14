@@ -312,31 +312,42 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
   }
 
   _toggleSectionVisibility(event) {
+    event.preventDefault();
     const collapsibleElement = event.currentTarget.closest(".collapsible");
     if (!collapsibleElement) return;
-    const skillCategory = event.currentTarget.id.replace("-showFavorites", "");
-    const categoryTarget = collapsibleElement.querySelector(`#${skillCategory}`);
 
-    if (collapsibleElement.querySelector(".collapse-icon")?.classList.contains("hide")) {
-      categoryTarget?.click();
-    }
-    collapsibleElement.querySelectorAll(".show-favorites, .hide-favorites").forEach((el) => {
-      el.classList.toggle("hide");
-    });
-    collapsibleElement.querySelectorAll(":scope > ol > li.item.favorite").forEach((li) => {
-      li.classList.toggle("hide");
-    });
+    // Bascule l'affichage des icônes "afficher / masquer les favoris"
+    collapsibleElement
+      .querySelectorAll(".show-favorites, .hide-favorites")
+      .forEach((el) => el.classList.toggle("hide"));
 
+    // Masque ou affiche toutes les compétences épinglées (.favorite) de cette section
+    collapsibleElement
+      .querySelectorAll("ol li.item.favorite")
+      .forEach((li) => li.classList.toggle("hide"));
+
+    // Si la section est repliée et qu'on réaffiche les favoris, on déploie le bloc
     const showFavEl = collapsibleElement.querySelector(".show-favorites");
-    if (showFavEl?.classList.contains("hide")) {
-      if (!this.collapsedSections.includes(event.currentTarget.id)) {
-        this.collapsedSections.push(event.currentTarget.id);
+    const isFavoritesHidden = showFavEl?.classList.contains("hide");
+    const collapseIcon = collapsibleElement.querySelector(".collapse-icon");
+
+    if (isFavoritesHidden && collapseIcon?.classList.contains("hide")) {
+      const expandTrigger =
+        collapsibleElement.querySelector(".expand-button") || event.currentTarget;
+      this._expandButton({ currentTarget: expandTrigger });
+    }
+
+    const sectionId = event.currentTarget.id;
+    if (sectionId) {
+      if (isFavoritesHidden) {
+        if (!this.collapsedSections.includes(sectionId)) {
+          this.collapsedSections.push(sectionId);
+        }
+      } else {
+        this.collapsedSections = this.collapsedSections.filter(
+          (sectionName) => sectionName !== sectionId
+        );
       }
-    } else {
-      this.collapsedSections = this.collapsedSections.filter(
-        (sectionName) => sectionName !== event.currentTarget.id
-      );
-      categoryTarget?.click();
     }
   }
 
