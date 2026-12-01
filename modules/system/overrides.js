@@ -103,6 +103,6 @@ const foundryValidate = foundry.abstract.DataModel.prototype.validate;
  * @returns {boolean} - The result of the validation.
  */
 export function validateOverride(options) {
-  if (game.cpr.MigrationRunner.needsMigration) return true;
+  if (game.cpr?.MigrationRunner?.needsMigration) return true;
   return foundryValidate.call(this, options);
 }

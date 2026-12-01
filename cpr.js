@@ -1,5 +1,8 @@
 /* eslint-disable max-len */
 // Object imports
+import CPRActor from "./modules/actor/cpr-actor.js";
+import overrideRulerFunctions, { validateOverride } from "./modules/system/overrides.js";
+
 import CPRActiveEffect from "./modules/cpr-active-effect.js";
 import CPRActiveEffectSheet from "./modules/cpr-active-effect-sheet.js";
 import { actorConstructor, itemConstructor } from "./modules/entity-factory.js";
@@ -151,6 +154,7 @@ Hooks.once("init", async () => {
     CPRActiveEffectSheet,
     { makeDefault: true }
   );
+  CPRActor.prototype.validate = validateOverride;
   CONFIG.Actor.documentClass = actorConstructor;
   CONFIG.Combat.documentClass = CPRCombat;
   CONFIG.Item.documentClass = itemConstructor;

@@ -212,7 +212,9 @@ export default class MigrationRunner {
     const docTypes = ["Item", "Actor"];
     for (const docType of docTypes) {
       const documentDataModel = CONFIG[docType].dataModels;
-      for (const DataModel of Object.values(documentDataModel)) {
+      for (const [typeKey, DataModel] of Object.entries(documentDataModel)) {
+        // Ignore third-party module subtypes (e.g. "cyberpunk-red-vehicles.vehicle")
+        if (typeKey.includes(".") || !DataModel?.schema) continue;
         searchForDeprecated(DataModel.schema, docType);
       }
     }
@@ -412,12 +414,16 @@ export default class MigrationRunner {
     // Filter for docs that are not already migrated, in the case of an incomplete migration.
     const { remigrateAlreadyMigrated } = MigrationRunner.devMode;
     const nonMigratedDocs = docList.filter((doc) => {
+      // Ignore third-party module subtypes (e.g. "cyberpunk-red-vehicles.vehicle")
+      if (typeof doc.type === "string" && doc.type.includes(".")) return false;
       return !this.alreadyMigrated(doc, remigrateAlreadyMigrated);
     });
 
     const documentTypes = this.allowedDocTypes[docName];
     if (!documentTypes) return [];
     if (!documentTypes.size) return nonMigratedDocs;
+
+    
 
     // Filter for doc type.
     const filteredDocs = nonMigratedDocs.filter((doc) => {
@@ -526,6 +532,9 @@ export default class MigrationRunner {
    */
 
   isMigratableType(docName, docType, migration = {}) {
+    // Ignorer les sous-types de documents ajoutés par des modules tiers (ex. "cyberpunk-red-vehicles.vehicle")
+    if (typeof docType === "string" && docType.includes(".")) return false;
+
     const allowedDocTypes = migration.allowedDocTypes || this.allowedDocTypes;
     if (!allowedDocTypes[docName]) return false;
     if (!allowedDocTypes[docName].size) return true;
