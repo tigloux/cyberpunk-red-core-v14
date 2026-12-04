@@ -448,21 +448,31 @@ export default class CPRActorSheet extends HandlebarsApplicationMixin(ActorSheet
   }
 
   _expandButton(event) {
-    const collapsibleElement = event.currentTarget.closest(".collapsible");
+    const collapsibleElement =
+      event.currentTarget.closest(".collapsible:not(.items-header)") ||
+      event.currentTarget.closest(".collapsible");
     if (!collapsibleElement) return;
-    collapsibleElement.querySelectorAll(".collapse-icon, .expand-icon").forEach((icon) => {
-      icon.classList.toggle("hide");
-    });
-    collapsibleElement.querySelectorAll(":scope > ol > li.item:not(.favorite)").forEach((li) => {
-      li.classList.toggle("hide");
-    });
 
     const sectionId = event.currentTarget.id;
-    if (this.collapsedSections.includes(sectionId)) {
+    const isCollapsed = this.collapsedSections.includes(sectionId);
+    if (isCollapsed) {
       this.collapsedSections = this.collapsedSections.filter((s) => s !== sectionId);
-    } else {
+    } else if (sectionId) {
       this.collapsedSections.push(sectionId);
     }
+    const nowCollapsed = !isCollapsed;
+
+    collapsibleElement.querySelectorAll(".collapse-icon").forEach((icon) => {
+      icon.classList.toggle("hide", !nowCollapsed);
+    });
+    collapsibleElement.querySelectorAll(".expand-icon").forEach((icon) => {
+      icon.classList.toggle("hide", nowCollapsed);
+    });
+    collapsibleElement
+      .querySelectorAll(":scope > ol > li.item:not(.favorite)")
+      .forEach((li) => {
+        li.classList.toggle("hide", nowCollapsed);
+      });
   }
 
   async _toggleInstalledVisibility(event) {

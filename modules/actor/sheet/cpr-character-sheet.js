@@ -313,41 +313,43 @@ export default class CPRCharacterActorSheet extends CPRActorSheet {
 
   _toggleSectionVisibility(event) {
     event.preventDefault();
-    const collapsibleElement = event.currentTarget.closest(".collapsible");
+    const collapsibleElement =
+      event.currentTarget.closest(".collapsible:not(.items-header)") ||
+      event.currentTarget.closest(".collapsible");
     if (!collapsibleElement) return;
 
-    // Bascule l'affichage des icônes "afficher / masquer les favoris"
-    collapsibleElement
-      .querySelectorAll(".show-favorites, .hide-favorites")
-      .forEach((el) => el.classList.toggle("hide"));
-
-    // Masque ou affiche toutes les compétences épinglées (.favorite) de cette section
-    collapsibleElement
-      .querySelectorAll("ol li.item.favorite")
-      .forEach((li) => li.classList.toggle("hide"));
-
-    // Si la section est repliée et qu'on réaffiche les favoris, on déploie le bloc
-    const showFavEl = collapsibleElement.querySelector(".show-favorites");
-    const isFavoritesHidden = showFavEl?.classList.contains("hide");
-    const collapseIcon = collapsibleElement.querySelector(".collapse-icon");
-
-    if (isFavoritesHidden && collapseIcon?.classList.contains("hide")) {
-      const expandTrigger =
-        collapsibleElement.querySelector(".expand-button") || event.currentTarget;
-      this._expandButton({ currentTarget: expandTrigger });
-    }
-
     const sectionId = event.currentTarget.id;
-    if (sectionId) {
-      if (isFavoritesHidden) {
-        if (!this.collapsedSections.includes(sectionId)) {
-          this.collapsedSections.push(sectionId);
-        }
-      } else {
-        this.collapsedSections = this.collapsedSections.filter(
-          (sectionName) => sectionName !== sectionId
-        );
-      }
+    const wasHidden = this.collapsedSections.includes(sectionId);
+    if (wasHidden) {
+      this.collapsedSections = this.collapsedSections.filter(
+        (sectionName) => sectionName !== sectionId
+      );
+    } else if (sectionId) {
+      this.collapsedSections.push(sectionId);
+    }
+    const hideFavorites = !wasHidden;
+
+    collapsibleElement.querySelectorAll(".show-favorites").forEach((el) => {
+      el.classList.toggle("hide", hideFavorites);
+    });
+    collapsibleElement.querySelectorAll(".hide-favorites").forEach((el) => {
+      el.classList.toggle("hide", !hideFavorites);
+    });
+
+    collapsibleElement
+      .querySelectorAll(":scope > ol > li.item.favorite")
+      .forEach((li) => {
+        li.classList.toggle("hide", hideFavorites);
+      });
+
+    // Si on masque les favoris alors que la catégorie est dépliée, on replie aussi les non-favoris
+    const expandTrigger = collapsibleElement.querySelector(".expand-button");
+    if (
+      hideFavorites &&
+      expandTrigger &&
+      !this.collapsedSections.includes(expandTrigger.id)
+    ) {
+      this._expandButton({ currentTarget: expandTrigger });
     }
   }
 

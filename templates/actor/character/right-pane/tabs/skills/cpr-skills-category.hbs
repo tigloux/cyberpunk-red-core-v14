@@ -25,8 +25,13 @@
     <span class="item-detail skill-favorite text-nowrap text-center toggle-section-visibility"
           id="skillTab-{{category}}-showFavorites"
           data-tooltip="{{localize "CPR.characterSheet.rightPane.skills.toggleCategoryAll"}}">
-      <i class="far fa-eye show-favorites"></i>
-      <i class="far fa-eye-slash hide-favorites hide"></i>
+      {{#if (cprListContains sheet.options.collapsedSections (cprGeneratePartial "skillTab-VAR-showFavorites" category)) }}
+        <i class="far fa-eye show-favorites hide"></i>
+        <i class="far fa-eye-slash hide-favorites"></i>
+      {{else}}
+        <i class="far fa-eye show-favorites"></i>
+        <i class="far fa-eye-slash hide-favorites hide"></i>
+      {{/if}}
     </span>
   </li>
   {{!-- Skill List --}}
