@@ -1717,30 +1717,38 @@ a.inline-roll .dice-tooltip .dice-rolls .roll {
   font-display: swap;
   src: url("fonts/Rubik.ttf") format("truetype");
 }
-form .notes,
-form .hint {
+.cpr form .notes,
+.cpr form .hint,
+form.cpr .notes,
+form.cpr .hint {
   color: var(--cpr-text-foundry-hint) !important;
 }
-form input::placeholder {
+.cpr form input::placeholder,
+form.cpr input::placeholder {
   color: var(--cpr-text-normal);
   opacity: 0.6;
 }
 form input .number {
   width: 1.875rem;
 }
-form .form-group label {
+.cpr form .form-group label,
+form.cpr .form-group label {
   color: var(--cpr-text-window) !important;
 }
-form span.units {
+.cpr form span.units,
+form.cpr span.units {
   color: var(--cpr-text-hint) !important;
 }
-form .form-group.slim .form-fields label {
+.cpr form .form-group.slim .form-fields label,
+form.cpr .form-group.slim .form-fields label {
   color: var(--cpr-text-hint) !important;
 }
-form textarea:read-only {
+.cpr form textarea:read-only,
+form.cpr textarea:read-only {
   color: var(--cpr-text-hint);
 }
-form textarea {
+.cpr form textarea,
+form.cpr textarea {
   color: var(--cpr-text-normal);
 }
 .filepicker .display-modes a {
