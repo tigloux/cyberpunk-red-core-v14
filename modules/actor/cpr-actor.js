@@ -27,6 +27,42 @@ export default class CPRActor extends foundry.documents.Actor {
    * @param {Object} data - Creation data
    * @param {Object} options - Creation operation options
    */
+
+  /**
+   * Convertit à la volée les anciens acteurs du module "cyberpunk-red-vehicles"
+   * vers le type natif "vehicle" et transfère les flags (acteur + objets embarqués).
+   * @override
+   */
+  static migrateData(source) {
+    const OLD_SCOPE = "cyberpunk-red-vehicles";
+    const NEW_SCOPE = "cyberpunk-red-core";
+
+    if (source?.type === `${OLD_SCOPE}.vehicle`) {
+      source.type = "vehicle";
+      source.flags ??= {};
+      const oldActorFlags = source.flags[OLD_SCOPE] ?? {};
+      source.flags[NEW_SCOPE] = {
+        ...(source.flags[NEW_SCOPE] ?? {}),
+        ...oldActorFlags,
+        _migratedFromVehiclesModule: true,
+      };
+      delete source.flags[OLD_SCOPE];
+
+      if (Array.isArray(source.items)) {
+        for (const item of source.items) {
+          const oldItemFlags = item?.flags?.[OLD_SCOPE];
+          if (!oldItemFlags) continue;
+          item.flags[NEW_SCOPE] = {
+            ...(item.flags[NEW_SCOPE] ?? {}),
+            ...oldItemFlags,
+          };
+          delete item.flags[OLD_SCOPE];
+        }
+      }
+    }
+    return super.migrateData(source);
+  }
+
   static async create(data, options) {
     if (Array.isArray(data)) {
       return super.create(data, options);

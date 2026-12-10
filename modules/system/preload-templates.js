@@ -89,6 +89,10 @@ export default function preloadHandlebarsTemplates() {
     `systems/${game.system.id}/templates/actor/container/cpr-item-content.hbs`,
     `systems/${game.system.id}/templates/actor/cpr-container-sheet.hbs`,
 
+    // Actor: Vehicle
+    `systems/${game.system.id}/templates/actor/vehicle/cpr-vehicle-sheet.hbs`,
+    `systems/${game.system.id}/templates/dialog/cpr-vehicle-configure-from-item.hbs`,
+
     // Chat: Partials
     `systems/${game.system.id}/templates/chat/cpr-base-rollcard.hbs`,
     `systems/${game.system.id}/templates/chat/cpr-damage-application-card.hbs`,

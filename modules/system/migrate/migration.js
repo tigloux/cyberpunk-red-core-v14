@@ -416,6 +416,10 @@ export default class MigrationRunner {
     const nonMigratedDocs = docList.filter((doc) => {
       // Ignore third-party module subtypes (e.g. "cyberpunk-red-vehicles.vehicle")
       if (typeof doc.type === "string" && doc.type.includes(".")) return false;
+      // Ignore native vehicle actors for legacy migrations <= 38
+      if (docName === "Actor" && doc.type === "vehicle" && this.newDataModelVersion <= 38) {
+        return false;
+      }
       return !this.alreadyMigrated(doc, remigrateAlreadyMigrated);
     });
 
@@ -534,6 +538,10 @@ export default class MigrationRunner {
   isMigratableType(docName, docType, migration = {}) {
     // Ignorer les sous-types de documents ajoutés par des modules tiers (ex. "cyberpunk-red-vehicles.vehicle")
     if (typeof docType === "string" && docType.includes(".")) return false;
+    // Ignorer les acteurs véhicules natifs pour les scripts historiques <= 38
+    if (docName === "Actor" && docType === "vehicle" && (migration.version ?? 0) <= 38) {
+      return false;
+    }
 
     const allowedDocTypes = migration.allowedDocTypes || this.allowedDocTypes;
     if (!allowedDocTypes[docName]) return false;

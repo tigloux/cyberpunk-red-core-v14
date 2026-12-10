@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "flags": {
     "featureVideoURL": ""
   },
@@ -20,7 +20,8 @@
     "cpr.js"
   ],
   "styles": [
-    "main.css"
+  "main.css",
+  "styles/vehicle-sheet.css"
   ],
   "documentTypes": {
     "Actor": {
@@ -68,6 +69,9 @@
           "information.history",
           "information.notes"
         ]
+      },
+      "vehicle": {
+        "htmlFields": ["notes"]
       }
     },
     "Item": {
@@ -734,5 +738,14 @@
   "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
   "manifest": "https://github.com/tigloux/cyberpunk-red-core-v14/releases/latest/download/system.json",
   "download": "https://github.com/tigloux/cyberpunk-red-core-v14/releases/latest/download/cyberpunk-red-core.zip",
-  "license": "GPL v3"
+  "license": "GPL v3",
+  "relationships": {
+    "conflicts": [
+      {
+        "id": "cyberpunk-red-vehicles",
+        "type": "module",
+        "reason": "La gestion des véhicules est désormais intégrée nativement dans cyberpunk-red-core."
+      }
+    ]
+  }
 }
